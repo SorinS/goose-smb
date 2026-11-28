@@ -38,10 +38,10 @@
 namespace smb;
 
 import std;
-import net from "SorinS/netgoose@v0.9.4";
-import bignum from "SorinS/bigmongoose@v0.9.4";
-import ntlm from "SorinS/ntlmgoose@v0.9.4";
-import krb5 from "SorinS/krb5goose@v0.9.4";
+import net from "SorinS/netgoose@v0.9.5";
+import bignum from "SorinS/bigmongoose@v0.9.5";
+import ntlm from "SorinS/ntlmgoose@v0.9.5";
+import krb5 from "SorinS/krb5goose@v0.9.5";
 
 // --- Errors ---------------------------------------------------------------------------
 
