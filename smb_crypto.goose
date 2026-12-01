@@ -1,4 +1,4 @@
-// smb.crypto: the cryptography of SMB 2 and 3 ([MS-SMB2] §3.1.4).
+// smb.smb_crypto: the cryptography of SMB 2 and 3 ([MS-SMB2] §3.1.4).
 //
 // Keys: SMB 2.x signs with the session key itself; 3.x derives each key
 // with SP 800-108's KDF in counter mode (HMAC-SHA256, a 32-bit counter
@@ -20,14 +20,14 @@
 namespace smb;
 
 import std;
-import bignum;
-import bignum.hmac;
-import bignum.sha512;
-import bignum.aes;
-import bignum.cmac;
-import bignum.gcm;
-import bignum.ccm;
-import bignum.ct;
+import crypto.bignum;
+import crypto.bignum.hmac;
+import crypto.bignum.sha512;
+import crypto.bignum.aes;
+import crypto.bignum.cmac;
+import crypto.bignum.gcm;
+import crypto.bignum.ccm;
+import crypto.bignum.ct;
 
 let TRANSFORM_LEN: i64 = 52;
 let TRANSFORM_ENCRYPTED: u16 = 0x0001;

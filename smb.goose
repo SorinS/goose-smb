@@ -14,7 +14,7 @@
 //
 //   smb                 this module: commands, status codes, flags, the
 //                       SMB2 header, little-endian and UTF-16 helpers
-//   smb.crypto          the KDF, the session's keys, signing, the
+//   smb.smb_crypto          the KDF, the session's keys, signing, the
 //                       transform (encryption) and the preauth hash
 //   smb.messages        each request built, each response read
 //   smb.client          a connection: negotiate, login, trees, files
@@ -38,10 +38,10 @@
 namespace smb;
 
 import std;
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import ntlm from "SorinS/ntlmgoose@v0.9.5";
-import krb5 from "SorinS/krb5goose@v0.9.5";
+import crypto from "SorinS/goose-crypto@v0.9.6";
+import net from "SorinS/netgoose@v0.9.6";
+import ntlm from "SorinS/ntlmgoose@v0.9.6";
+import krb5 from "SorinS/krb5goose@v0.9.6";
 
 // --- Errors ---------------------------------------------------------------------------
 
