@@ -8,12 +8,12 @@
 // signing, AES-256 keys and the 256-bit ciphers, tampering refused.
 import std;
 import smb from "..";
-import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/goose-net@v0.9.8";
-import sys from "SorinS/goose-os@v0.9.8";
-import ntlm from "SorinS/goose-ntlm@v0.9.8";
-import ldap from "SorinS/goose-ldap@v0.9.8";
-import krb5 from "SorinS/goose-krb5@v0.9.8";
+import crypto from "SorinS/goose-crypto@v0.9.9";
+import net from "SorinS/goose-net@v0.9.9";
+import sys from "SorinS/goose-os@v0.9.9";
+import ntlm from "SorinS/goose-ntlm@v0.9.9";
+import ldap from "SorinS/goose-ldap@v0.9.9";
+import krb5 from "SorinS/goose-krb5@v0.9.9";
 import smb.smb_crypto;
 import crypto.bignum;
 import crypto.bignum.hmac;
