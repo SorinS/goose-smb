@@ -8,12 +8,12 @@
 // signing, AES-256 keys and the 256-bit ciphers, tampering refused.
 import std;
 import smb from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
-import net from "SorinS/goose-net@v0.9.9";
-import sys from "SorinS/goose-os@v0.9.9";
-import ntlm from "SorinS/goose-ntlm@v0.9.9";
-import ldap from "SorinS/goose-ldap@v0.9.9";
-import krb5 from "SorinS/goose-krb5@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
+import net from "SorinS/goose-net@v1.0.0";
+import sys from "SorinS/goose-os@v1.0.0";
+import ntlm from "SorinS/goose-ntlm@v1.0.0";
+import ldap from "SorinS/goose-ldap@v1.0.0";
+import krb5 from "SorinS/goose-krb5@v1.0.0";
 import smb.smb_crypto;
 import crypto.bignum;
 import crypto.bignum.hmac;
@@ -143,9 +143,9 @@ fn hmac_and_gmac() {
     for i in 16 { zg[48 + i] = 0; }
     var nonce: u8[12] = [0; 12];
     for i in 8 { nonce[i] = zg[24 + i]; }
-    let gc = bignum::gcm_init(key);
+    let gc = bignum::aes_gcm_init(key);
     var none: u8[0] = [];
-    let t = bignum::gcm_encrypt(gc, nonce, zg, none);
+    let t = bignum::aes_gcm_encrypt(gc, nonce, zg, none);
     check("GMAC signature", g[48..64] == t[..]);
     check("GMAC verifies", smb::verify(smb::AES_GMAC, key, g));
     // The same message from the server has another nonce, and so another
@@ -165,7 +165,7 @@ fn hmac_and_gmac() {
     var n2: u8[12] = [0; 12];
     for i in 8 { n2[i] = c2[24 + i]; }
     n2[8] = 2;
-    let t2 = bignum::gcm_encrypt(gc, n2, c2, none);
+    let t2 = bignum::aes_gcm_encrypt(gc, n2, c2, none);
     check("GMAC: CANCEL's nonce", c[48..64] == t2[..]);
     var unsigned = a_message();
     check("no SIGNED flag: refused", !smb::verify(smb::AES_GMAC, key, unsigned));

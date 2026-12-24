@@ -133,9 +133,9 @@ fn signature(alg: u16, key: const u8[:], msg: const u8[:]) -> u8[16] {
         if get32(m, 16) & FLAGS_SERVER_TO_REDIR != 0 { role |= 1; }
         if get16(m, 12) == CANCEL { role |= 2; }
         nonce[8] = role;
-        let g = bignum::gcm_init(key);
+        let g = bignum::aes_gcm_init(key);
         var none: u8[0] = [];
-        sig = bignum::gcm_encrypt(g, nonce, m, none);
+        sig = bignum::aes_gcm_encrypt(g, nonce, m, none);
     }
     return sig;
 }
@@ -182,11 +182,12 @@ fn encrypt_message(cipher: u16, key: const u8[:], nonce: const u8[:], session_id
     out.append(plain);
     var tag: u8[16] = [0; 16];
     if cipher_is_gcm(cipher) {
-        let g = bignum::gcm_init(key);
-        tag = bignum::gcm_encrypt(g, nonce[..n], aad, out[at..]);
+        let g = bignum::aes_gcm_init(key);
+        tag = bignum::aes_gcm_encrypt(g, nonce[..n], aad, out[at..]);
     } else {
         let a = bignum::aes_init(key);
-        tag = bignum::ccm_encrypt(a, nonce[..n], aad, out[at..], 16);
+        let t = bignum::aes_ccm_encrypt(a, nonce[..n], aad, out[at..], 16);
+        for i in 16 { tag[i] = t[i]; }
     }
     for i in 16 { out[4 + i] = tag[i]; }
     return out;
@@ -206,11 +207,11 @@ fn decrypt_message(cipher: u16, key: const u8[:], m: const u8[:]) -> u8[>..], bo
     let n = nonce_len(cipher);
     var ok = false;
     if cipher_is_gcm(cipher) {
-        let g = bignum::gcm_init(key);
-        ok = bignum::gcm_decrypt(g, m[20..20 + n], m[20..52], out, m[4..20]);
+        let g = bignum::aes_gcm_init(key);
+        ok = bignum::aes_gcm_decrypt(g, m[20..20 + n], m[20..52], out, m[4..20]);
     } else {
         let a = bignum::aes_init(key);
-        ok = bignum::ccm_decrypt(a, m[20..20 + n], m[20..52], out, m[4..20]);
+        ok = bignum::aes_ccm_decrypt(a, m[20..20 + n], m[20..52], out, m[4..20]);
     }
     if !ok { out.clear(); }
     return out, ok;

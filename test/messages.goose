@@ -8,12 +8,12 @@
 // SHA-512, directory entries that run past their buffer.
 import std;
 import smb from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
-import net from "SorinS/goose-net@v0.9.9";
-import sys from "SorinS/goose-os@v0.9.9";
-import ntlm from "SorinS/goose-ntlm@v0.9.9";
-import ldap from "SorinS/goose-ldap@v0.9.9";
-import krb5 from "SorinS/goose-krb5@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
+import net from "SorinS/goose-net@v1.0.0";
+import sys from "SorinS/goose-os@v1.0.0";
+import ntlm from "SorinS/goose-ntlm@v1.0.0";
+import ldap from "SorinS/goose-ldap@v1.0.0";
+import krb5 from "SorinS/goose-krb5@v1.0.0";
 import smb.messages;
 import smb.client;
 
